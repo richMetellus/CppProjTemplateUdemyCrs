@@ -4,13 +4,13 @@
 #include <nlohmann/json.hpp>
 #include <spdlog/spdlog.h>
 
-#include <config_version.hpp>
-#include <mylib.h>
+#include "config_version.hpp"
+#include "foo.h"
 
 int main()
 {
-    std::cout << "Project name: " << project_name << std::endl;
-    std::cout << "Project version: " << project_version << '\n';
+    const auto welcome_message = fmt::format("Welcome to {} v{}\n", project_name, project_version);
+    spdlog::info(welcome_message);
 
     // int i; // unused variable
 
@@ -32,8 +32,6 @@ int main()
 
     std::cout << "SPDLOG: " << SPDLOG_VER_MAJOR << "." << SPDLOG_VER_MINOR
               << "." << SPDLOG_VER_PATCH << "\n";
-
-    print_hello_world();
 
     return 0;
 }

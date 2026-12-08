@@ -74,7 +74,10 @@ endif()
 crs_add_cmake_format_target()
 crs_add_clang_format_target()
 
-if(${CRS_ENABLE_SANITIZE_ADDR} OR ${CRS_ENABLE_SANITIZE_UNDEF})
+if(CRS_ENABLE_SANITIZE_ADDR
+   OR CRS_ENABLE_SANITIZE_UNDEF
+   OR CRS_ENABLE_SANITIZE_LEAK
+   OR CRS_ENABLE_SANITIZE_THREAD)
     include(CrsSanitizers)
     crs_add_sanitizer_flags()
 endif()
@@ -169,7 +172,7 @@ endif()
 # first, that's why add_subdirectory(inc) is 2nd.
 #. If the target is not defined first, how can we use the target? so the Order here matter
 add_subdirectory(src)
-add_subdirectory(inc)
+# add_subdirectory(inc)
 add_subdirectory(config)
 
 if(CRS_IS_COMPILE_EXECUTABLE_SET)
