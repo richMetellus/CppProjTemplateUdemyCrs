@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['set_0',['set',['../src_2mylib_2CMakeLists_8txt.html#a76f743e22d44cf96ca528cac84c63374',1,'CMakeLists.txt']]]
+  ['set_0',['set',['../src_2bar_2CMakeLists_8txt.html#a1f31a1e703a747260ff46c15c7a00b9b',1,'set(CRS_LIBRARY_SOURCES &quot;${CMAKE_CURRENT_SOURCE_DIR}/bar.cc&quot;) set(CRS_LIBRARY_HEADERS &quot;$:&#160;CMakeLists.txt'],['../src_2bar_2CMakeLists_8txt.html#a331597eb5c979563648a1a5ecbef5ea9',1,'set(CRS_LIBRARY_INCLUDES &quot;./&quot; &quot;${CMAKE_BINARY_DIR}/configured_files/include&quot;) add_library(&quot;LibBar&quot; STATIC $:&#160;CMakeLists.txt'],['../src_2foo_2CMakeLists_8txt.html#a24e2e22b928cfc1385882c37c9129ec6',1,'set(CRS_LIBRARY_SOURCES &quot;${CMAKE_CURRENT_SOURCE_DIR}/foo.cc&quot;) set(CRS_LIBRARY_HEADERS &quot;$:&#160;CMakeLists.txt'],['../src_2foo_2CMakeLists_8txt.html#a687a66f6bfd9f9fa18f8e15e18eca429',1,'set(CRS_LIBRARY_INCLUDES &quot;./&quot; &quot;${CMAKE_BINARY_DIR}/configured_files/include&quot;) add_library(&quot;LibFoo&quot; STATIC $:&#160;CMakeLists.txt'],['../src_2mylib_2CMakeLists_8txt.html#a76f743e22d44cf96ca528cac84c63374',1,'set(MY_LIB_SOURCES &quot;mylib.cc&quot;) add_library($:&#160;CMakeLists.txt']]],
+  ['summing_1',['summing',['../bar_8h.html#a58423e06f9d673b5f527a3f17568914a',1,'bar.h']]]
 ];
