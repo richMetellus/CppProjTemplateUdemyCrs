@@ -36,6 +36,7 @@ set(MY_EXECUTABLE_NAME MyExecutable)
 #       option_variable name        optional description              default value
 option(CRS_IS_COMPILE_EXECUTABLE_SET "Whether to compile the executable" ON)
 option(CRS_ENABLE_TESTING "Enable a Unit Testing Build" ON)
+option(CRS_ENABLE_COVERAGE "Enable a Code Coverage build." ON)
 option(CRS_ENABLE_WARNINGS "Enable compiler warnings" ON
 )# This should always be enabled
 option(CRS_ENABLE_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF
@@ -84,6 +85,11 @@ endif()
 
 if(CRS_ENABLE_LTO)
     include(CrsLTO)
+endif()
+
+if(CRS_ENABLE_TESTING AND CRS_ENABLE_COVERAGE)
+    include(CrsCodeCoverage)
+    crs_append_coverage_compiler_flags()
 endif()
 
 #. call cmake built-in module functions
