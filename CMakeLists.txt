@@ -15,7 +15,7 @@ project(
 
 # Overriding CMake Built-in Variable
 #------------------------------------
-set(CMAKE_CXX_STANDARD 17) #override the compiler default standard
+set(CMAKE_CXX_STANDARD 23) #override the compiler default standard
 set(CMAKE_CXX_STANDARD_REQUIRED ON
 )#required a compiler that has fully implemented the C++ standard 17
 set(CMAKE_CXX_EXTENSIONS OFF) #turn off GCC C++ extensions
@@ -36,7 +36,7 @@ set(MY_EXECUTABLE_NAME MyExecutable)
 #       option_variable name        optional description              default value
 option(CRS_IS_COMPILE_EXECUTABLE_SET "Whether to compile the executable" ON)
 option(CRS_ENABLE_TESTING "Enable a Unit Testing Build" ON)
-option(CRS_ENABLE_COVERAGE "Enable a Code Coverage build." ON)
+option(CRS_ENABLE_COVERAGE "Enable a Code Coverage build." OFF)
 option(CRS_ENABLE_WARNINGS "Enable compiler warnings" ON
 )# This should always be enabled
 option(CRS_ENABLE_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF
@@ -100,8 +100,8 @@ if(CRS_USE_CPM)
     message(STATUS "using CPM")
     include(CPM)
     cpmaddpackage("gh:nlohmann/json#v3.11.3")
-    cpmaddpackage("gh:fmtlib/fmt#9.1.0")
-    cpmaddpackage("gh:gabime/spdlog#v1.13.0")
+    cpmaddpackage("gh:fmtlib/fmt#11.2.0")
+    cpmaddpackage("gh:gabime/spdlog#v1.15.3")
     cpmaddpackage("gh:jarro2783/cxxopts#v3.1.1")
     if(CRS_ENABLE_TESTING)
         cpmaddpackage("gh:catchorg/Catch2#v3.5.3")
@@ -141,14 +141,14 @@ else()
     FetchContent_Declare(
         fmt
         GIT_REPOSITORY https://github.com/fmtlib/fmt
-        GIT_TAG 9.1.0
+        GIT_TAG 11.2.0
         GIT_SHALLOW TRUE)
     FetchContent_MakeAvailable(fmt)
 
     FetchContent_Declare(
         spdlog
         GIT_REPOSITORY https://github.com/gabime/spdlog
-        GIT_TAG v1.13.0
+        GIT_TAG v1.15.3
         GIT_SHALLOW TRUE)
     FetchContent_MakeAvailable(spdlog)
 
