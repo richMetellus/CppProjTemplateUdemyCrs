@@ -17,8 +17,9 @@ jobs:
     - name: configure
       run: |
         cmake -H"." -Bbuild -T host=x86 -A x64 -DCMAKE_BUILD_TYPE="Debug"
-    - name: building and testing
+    - name: building
       run: |
         cmake --build build --config Debug
-        cd build
-        ctest .
+    - name: testing
+      run: |
+        ctest --test-dir build -C Debug --output-on-failure
