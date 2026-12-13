@@ -97,8 +97,8 @@ cmake --build . --config Debug --target docs
 - Code Coverage (Unix only)
 
 ```shell
-cmake -H. -Bbuild -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=On
-cmake --build build --config Debug --target coverage -j4
+cmake -H. -Bbuild -DCMAKE_BUILD_TYPE=Debug -DCRS_ENABLE_COVERAGE=On
+cmake --build build --config Debug --target CoverageTgt -j4
 cd build
 ctest .
 ```
