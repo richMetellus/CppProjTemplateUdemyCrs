@@ -192,3 +192,17 @@ if(CRS_ENABLE_TESTING)
     enable_testing()
     add_subdirectory(tests)
 endif()
+
+
+# INSTALL TARGETS
+
+install(
+    TARGETS ${MY_EXECUTABLE_NAME}
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
+    RUNTIME DESTINATION bin)
+
+install(
+    TARGETS "LibFoo" "LibBar"
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib)
