@@ -1,6 +1,7 @@
 {
     "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
     "cmake.options.statusBarVisibility": "visible",
+    "cmake.buildDirectory": "${workspaceFolder}/build/${buildKit}",
     "cmake.debugConfig": {
         "args": [
             "--verbose",
@@ -18,4 +19,5 @@
         "*.hpp.in": "cpp",
         "limits": "cpp"
     }
+
 }
