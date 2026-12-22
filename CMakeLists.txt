@@ -193,12 +193,13 @@ if(CRS_ENABLE_TESTING)
     add_subdirectory(tests)
 endif()
 
-
 # INSTALL TARGETS
 
 # add this so it is not installed in /usr/local which require root
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
-  set(CMAKE_INSTALL_PREFIX "$ENV{HOME}/.local" CACHE PATH "Install prefix" FORCE)
+    set(CMAKE_INSTALL_PREFIX
+        "$ENV{HOME}/.local"
+        CACHE PATH "Install prefix" FORCE)
 endif()
 
 install(

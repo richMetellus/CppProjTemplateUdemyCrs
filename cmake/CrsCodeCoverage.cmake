@@ -46,7 +46,8 @@ endif()
 
 find_program(CRS_GCOVR_PATH gcovr)
 
-set(CRS_COVERAGE_COMPILER_FLAGS "-g3 -O0 --coverage") # compile in debug mode without optimization
+set(CRS_COVERAGE_COMPILER_FLAGS "-g3 -O0 --coverage"
+)# compile in debug mode without optimization
 set(CMAKE_CXX_FLAGS_COVERAGE ${CRS_COVERAGE_COMPILER_FLAGS} FORCE)
 set(CMAKE_C_FLAGS_COVERAGE ${CRS_COVERAGE_COMPILER_FLAGS} FORCE)
 set(CMAKE_EXE_LINKER_FLAGS_COVERAGE "-lgcov" FORCE)
@@ -93,7 +94,8 @@ function(crs_setup_target_for_coverage_gcovr_html)
 
     # Set base directory (as absolute path), or default to PROJECT_SOURCE_DIR
     if(DEFINED CrsCoverage_BASE_DIRECTORY)
-        get_filename_component(CRS_BASEDIR ${CrsCoverage_BASE_DIRECTORY} ABSOLUTE)
+        get_filename_component(CRS_BASEDIR ${CrsCoverage_BASE_DIRECTORY}
+                               ABSOLUTE)
     else()
         set(CRS_BASEDIR ${PROJECT_SOURCE_DIR})
     endif()
@@ -101,7 +103,7 @@ function(crs_setup_target_for_coverage_gcovr_html)
     # Collect excludes (CMake 3.4+: Also compute absolute paths)
     set(CRS_GCOVR_EXCLUDES "")
     foreach(CRS_EXCLUDE ${CrsCoverage_EXCLUDE} ${CRS_COVERAGE_EXCLUDES}
-                    ${COVERAGE_GCOVR_EXCLUDES})
+                        ${COVERAGE_GCOVR_EXCLUDES})
         if(CMAKE_VERSION VERSION_GREATER 3.4)
             get_filename_component(
                 EXCLUDE
@@ -123,7 +125,7 @@ function(crs_setup_target_for_coverage_gcovr_html)
 
     # Set up commands which will be run to generate coverage data Run tests
     set(CRS_GCOVR_HTML_EXEC_TESTS_CMD ${CrsCoverage_EXECUTABLE}
-                                  ${CrsCoverage_EXECUTABLE_ARGS})
+                                      ${CrsCoverage_EXECUTABLE_ARGS})
     # Create folder
     set(CRS_GCOVR_HTML_FOLDER_CMD
         ${CMAKE_COMMAND}
@@ -161,7 +163,7 @@ function(crs_setup_target_for_coverage_gcovr_html)
         COMMAND ${CRS_GCOVR_HTML_FOLDER_CMD}
         COMMAND ${CRS_GCOVR_HTML_CMD}
         BYPRODUCTS ${PROJECT_BINARY_DIR}/${CrsCoverage_NAME}/index.html # report
-                                                                     # directory
+                   # directory
         WORKING_DIRECTORY ${PROJECT_BINARY_DIR}
         DEPENDS ${CrsCoverage_DEPENDENCIES}
         VERBATIM # Protect arguments to commands

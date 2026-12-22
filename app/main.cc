@@ -40,8 +40,6 @@ int main(int argc, char **argv)
     std::cout << "SPDLOG: " << SPDLOG_VER_MAJOR << "." << SPDLOG_VER_MINOR
               << "." << SPDLOG_VER_PATCH << "\n";
 
-    std::cout << "\n\nUsage Example:\n";
-
     cxxopts::Options options(project_name.data(), welcome_message);
 
     options.add_options("arguments")("h,help", "Print usage")(
